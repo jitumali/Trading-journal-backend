@@ -8,7 +8,9 @@ import User from "../Models/UserModel.js";
 export const register = async (req, res) => {
   console.log("helow");
   const { name, email, password } = req.body;
-  const userExists = await User.findOne({ email });
+  const emailNormalized = email.trim().toLowerCase();
+  const userExists = await User.findOne({ email: emailNormalized });
+  console.log({ userExists });
   if (userExists)
     return res.status(400).json({ message: "User already exists" });
 

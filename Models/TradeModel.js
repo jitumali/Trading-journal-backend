@@ -9,7 +9,7 @@ const tradeSchema = new mongoose.Schema(
     },
     date: { type: Date, required: true },
     instrument: { type: String, required: true },
-    type: { type: String, enum: ["BUY", "SELL"], required: true },
+    type: { type: String, enum: ["Buy", "Sell"], required: true },
     quantity: { type: Number, required: true },
     entryPrice: { type: Number, required: true },
     exitPrice: { type: Number },
@@ -18,6 +18,7 @@ const tradeSchema = new mongoose.Schema(
     strategyId: { type: mongoose.Schema.Types.ObjectId, ref: "Strategy" },
     notes: { type: String },
     pnl: { type: Number },
+    strike: { type: String },
   },
   { timestamps: true }
 );
